@@ -1,0 +1,23 @@
+name: Reportar un error
+description: Algo no funciona como debería
+labels: [bug]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasó
+      description: Incluye el mensaje de error y los pasos para repetirlo.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de la app y de Windows
+      placeholder: 2.0.0, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: sitio
+    attributes:
+      label: Sitio del link, si usaste uno
+      placeholder: YouTube

@@ -1,0 +1,10 @@
+name: Proponer una mejora
+description: Una idea para la app
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Qué te gustaría poder hacer
+    validations:
+      required: true

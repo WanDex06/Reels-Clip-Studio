@@ -1,0 +1,18 @@
+# Compilación: el instalador se publica en Releases, no en el código
+/build/
+/dist/
+*.exe
+*.spec
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

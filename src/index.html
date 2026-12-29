@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reels Clip Studio</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#111113;--mute:#5F6169;--line:#E6E8ED;--soft:#ECEEF2;--green:#0F7A41;--orange:#A84B00;--red:#C4182B;--bg:#F6F7F9;--card:#fff;--panel:#fff;--faint:#B9BBC3;--border:#D6D6DC;--okbg:#E6F5EC;--warnbg:#FDF0E2;--badbg:#FDECEE;--warnink:#6B3000;
+--primary:linear-gradient(#1570EA,#0B5FD6);--onprimary:#fff;--pshadow:inset 0 1px 0 #ffffff59,inset 0 0 0 1px #ffffff1a,0 1px 2px #0b5fd640,0 6px 16px #0b5fd640;--focus:#1570EA;--tint:#1570EA1c;--active:#0B5FD6;--ring:#1570EA;
+--thumb:#fff;--glass:#ffffffb8;--sheet:#fbfbfdeb;--field:#fff;--second:#fff;--blur:blur(22px) saturate(180%);
+--rim:#fff;--edge:#1a1f2e14;--lift:0 1px 2px #1a1f2e0f,0 8px 24px #1a1f2e12;--float:0 2px 6px #1a1f2e14,0 16px 40px #1a1f2e2e;--btn:inset 0 0 0 1px var(--line),0 1px 2px #1a1f2e0d,0 3px 10px #1a1f2e0d;--roundsh:inset 0 1px 0 var(--rim),0 0 0 1px var(--edge),0 2px 8px #1a1f2e12;
+--spring:linear(0,0.029,0.103,0.206,0.325,0.449,0.569,0.681,0.78,0.864,0.933,0.987,1.028,1.056,1.073,1.082,1.083,1.08,1.074,1.065,1.055,1.044,1.034,1.025,1.017,1.01,1.005,1,0.997,0.995,0.994,0.993,0.993,0.993,0.994,0.995,1);
+--settle:linear(0,0.024,0.085,0.167,0.259,0.355,0.447,0.534,0.614,0.684,0.745,0.798,0.842,0.878,0.908,0.933,0.952,0.967,0.978,0.987,0.993,0.998,1.001,1.003,1.004,1.005,1.005,1.005,1.005,1.004,1.004,1.003,1.003,1.002,1.002,1.002,1)}
+:root[data-theme=dark]{color-scheme:dark;--ink:#F5F5F7;--mute:#A1A1A8;--line:#2E2E33;--soft:#232327;--green:#4CD08A;--orange:#FFA457;--red:#FF6B78;--bg:#121214;--card:#121214;--panel:#1B1B1F;--faint:#4A4A52;--border:#45454C;--okbg:#12301F;--warnbg:#35230F;--badbg:#3A1519;--warnink:#FFD3A8;
+--primary:#F5F5F7;--onprimary:#121214;--pshadow:none;--focus:#1F5FE0;--tint:#232327;--active:#F5F5F7;--ring:#F5F5F7;
+--thumb:#121214;--glass:#121214;--sheet:#121214;--field:#121214;--second:#232327;--blur:none;
+--rim:transparent;--edge:#2E2E33;--lift:0 4px 14px #0000000d;--float:0 10px 30px #0009;--btn:none;--roundsh:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overscroll-behavior:none;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI Variable Text","Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+#root{height:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:999px;background:var(--soft);padding:0 16px;cursor:pointer;font-weight:600;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .5s var(--spring),translate .5s var(--spring),scale .5s var(--spring),background-color .2s,box-shadow .25s,color .2s}
+button:active:not(:disabled){transform:scale(.95);transition:transform .1s ease-out}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+small{display:block;color:var(--mute);font-size:12.5px;font-weight:400}
+h3{font-size:16px;margin:22px 0 8px}
+
+/* Estructura */
+.phone{position:relative;overflow:hidden;overflow:clip;height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.top{display:grid;grid-template-columns:104px 1fr 104px;align-items:center;padding:10px 14px 4px}
+.top h1{font-size:17px;text-align:center}
+.tools{display:flex;justify-content:flex-end;gap:8px}
+.round{width:44px;padding:0;display:grid;place-items:center;border-radius:50%;flex:none;background:var(--glass);box-shadow:var(--roundsh)}
+:root[data-theme=dark] .round{background:transparent}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 14px calc(94px + max(14px,env(safe-area-inset-bottom) - 13px))}
+/* 3 pestañas: si cambias la cantidad, ajusta repeat(3), el /3 y las reglas :has */
+nav{position:absolute;z-index:3;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom) - 13px);display:grid;grid-template-columns:repeat(3,1fr);padding:5px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--rim),0 0 0 1px var(--edge),var(--float)}
+nav button{position:relative;z-index:1;min-height:52px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--mute);padding:4px 0}
+nav [aria-current]{color:var(--active)}
+nav svg{transition:translate .5s var(--spring),scale .5s var(--spring)}
+nav::after{content:"";position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--tint);transition:transform .6s var(--spring)}
+nav:has(button:nth-child(2)[aria-current])::after{transform:translateX(100%)}
+nav:has(button:nth-child(3)[aria-current])::after{transform:translateX(200%)}
+
+/* Tarjetas y filas */
+.cols,.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:inset 0 1px 0 var(--rim),0 0 0 1px var(--edge),var(--lift);min-width:0}
+.glance{display:block;width:100%;text-align:left;font-weight:400}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.hd h2{font-size:17px;letter-spacing:-.015em}
+.big{font-size:clamp(32px,9.4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.15;overflow-wrap:anywhere}
+.kpi{text-align:center;padding:16px 0 18px;color:var(--mute)}.kpi .big{color:var(--ink)}
+.row{display:flex;align-items:center;gap:12px}
+.line{padding:12px 0;border-bottom:1px solid var(--line)}
+.card>.line:last-child{border-bottom:0;padding-bottom:0}
+.item{width:100%;background:transparent;border-radius:0;text-align:left;font-weight:400}
+.item:active:not(:disabled),.glance:active:not(:disabled){transform:scale(.98)}
+.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.grow strong,.amt strong{display:block}
+.amt{text-align:right;flex:none}
+.go{flex:none;display:grid;color:var(--faint);margin:0 -4px;transition:translate .5s var(--spring),color .2s}
+.empty{color:var(--mute);padding:14px 0;text-align:center}
+.badge{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:700;transition:transform .5s var(--spring),scale .5s var(--spring)}
+:root[data-theme=dark] .badge{background:#26262B}
+.badge.pic{background:#fff;overflow:hidden;box-shadow:0 0 0 1px var(--edge)}
+.badge.pic img{width:100%;height:100%;display:block;object-fit:cover}
+.tile{background:var(--soft);border-radius:16px;padding:9px 13px}
+
+/* Estado */
+.chip{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;background:var(--soft);color:var(--mute)}
+.chip.ok{background:var(--okbg);color:var(--green)}.chip.warn{background:var(--warnbg);color:var(--orange)}.chip.bad{background:var(--badbg);color:var(--red)}
+.banner{margin:4px 14px;padding:10px 14px;border-radius:16px;background:var(--warnbg);color:var(--warnink);font-size:13px}
+.meter{display:block;height:8px;border-radius:9px;background:var(--soft);margin-top:14px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;min-width:3px;transition:width .8s var(--settle);animation:grow .9s var(--settle) backwards}
+.meter .low{background:#1F9D5B}.meter .mid{background:#E8A100}.meter .high{background:#E0384B}
+
+/* Controles */
+.primary{color:var(--onprimary);background:var(--primary);box-shadow:var(--pshadow)}
+.second{background:var(--second);box-shadow:var(--btn)}
+.danger{background:var(--badbg);color:var(--red)}
+.wide{width:100%;margin-top:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1 1 auto}
+/* Segmentado de 2 opciones: la pastilla se desliza */
+.seg{position:relative;display:flex;border-radius:999px;padding:3px;background:var(--soft)}
+.seg button{position:relative;flex:1;padding:0;font-size:13px;min-height:38px;background:transparent;color:var(--mute)}
+.seg::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:999px;background:var(--thumb);box-shadow:inset 0 1px 0 var(--rim),0 0 0 1px var(--edge),0 2px 8px #1a1f2e24;opacity:0;transition:transform .6s var(--spring),opacity .2s}
+.seg:has([aria-pressed=true])::before{opacity:1}
+.seg:has(button:last-child[aria-pressed=true])::before{transform:translateX(100%)}
+.seg [aria-pressed=true]{color:var(--ink)}
+.switch{width:56px;min-height:32px;height:32px;padding:3px;background:var(--border);display:flex}
+.switch i{width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 2px #0003,0 3px 8px #0003;transition:transform .55s var(--spring),width .2s}
+.switch[aria-checked=true]{background:#1F8F55}.switch[aria-checked=true] i{transform:translateX(24px)}
+.switch:active:not(:disabled){transform:none}.switch:active i{width:31px}.switch[aria-checked=true]:active i{transform:translateX(19px)}
+label{display:block;margin-top:10px;font-size:13px;color:var(--mute);min-width:0}
+input,select,textarea{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid var(--line);border-radius:14px;padding:9px 12px;background:var(--field);color:var(--ink);font-size:16px;transition:box-shadow .2s,border-color .2s}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 22%,transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.error{color:var(--red);margin-top:10px;font-size:14px}
+.confirm{margin-top:10px;border:1px solid var(--line);border-radius:20px;padding:14px}
+
+/* Hoja */
+.scrim{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;background:#0b0d1452;animation:fade .25s ease-out;transition:opacity .22s}
+:root[data-theme=dark] .scrim{background:#0009}
+.sheet{position:relative;width:calc(100% - 16px);margin-bottom:8px;max-height:92%;overflow-y:auto;border-radius:32px;padding:0 18px calc(20px + env(safe-area-inset-bottom));background:var(--sheet);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 1px 0 var(--rim),0 0 0 1px var(--edge),var(--float);animation:up .55s var(--settle)}
+.sheet:focus{outline:0}
+.sheethead{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -18px 6px;padding:22px 18px 8px;background:linear-gradient(var(--sheet) 72%,transparent);touch-action:none;cursor:grab}
+.sheethead::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:5px;background:var(--faint)}
+.sheethead h2{font-size:20px}
+/* .out se añade a .scrim al cerrar; desmonta la hoja a los 230ms */
+.out{opacity:0}.out .sheet{transform:translateY(105%)!important;transition:transform .24s cubic-bezier(.4,0,.8,.6)!important}
+
+/* Entradas */
+.cols>*{animation:enter .5s var(--settle) backwards}
+.col:nth-child(2){animation-delay:.05s}.col:nth-child(3){animation-delay:.1s}
+@keyframes enter{from{transform:translateY(14px);opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{width:0}}
+
+/* Mouse: solo donde hay hover real, para que en iPhone no se quede pegado */
+@media(hover:hover) and (pointer:fine){
+button:not(.item,.glance,.switch,:disabled,nav *,.seg *):hover{translate:0 -2px}
+.primary:hover{filter:brightness(1.06)}
+.item:hover .go,.glance:hover .go{translate:5px 0;color:var(--ink)}
+.item:hover .badge{scale:1.1}
+.glance:hover{translate:0 -4px;box-shadow:inset 0 1px 0 var(--rim),0 0 0 1px var(--edge),var(--float)}
+nav button:hover svg{translate:0 -2px;scale:1.12}
+}
+@media(min-width:700px){
+.top{grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:20px 24px 10px}
+.top h1{order:-1;text-align:left;font-size:30px;letter-spacing:-.03em}
+.banner{margin:0 24px 10px}
+main{padding-left:24px;padding-right:24px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.col{gap:18px}
+.col:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.big{font-size:34px}
+nav{left:50%;right:auto;width:400px;margin-left:-200px}
+.scrim{align-items:center}
+.sheet{width:min(520px,calc(100% - 64px));max-height:88%;margin:0;padding:0 24px 24px;animation-name:pop;animation-duration:.45s}
+.sheethead{margin:0 -24px 6px;padding:20px 24px 8px;touch-action:auto;cursor:default}.sheethead::before{display:none}
+.out .sheet{transform:scale(.96)!important;transition:transform .2s ease-in!important}
+}
+@media(min-width:1024px){
+.phone{display:grid;grid-template-columns:236px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+.top,main,.phone>.banner{grid-column:2}
+.top{grid-row:1;padding:24px max(28px,calc((100% - 1240px)/2)) 14px}
+.phone>.banner{grid-row:2;margin:0 max(28px,calc((100% - 1240px)/2)) 12px}
+main{grid-row:3;padding:6px max(28px,calc((100% - 1240px)/2)) 40px}
+nav{position:relative;inset:auto;width:auto;grid-column:1;grid-row:1/-1;grid-template-columns:1fr;align-content:start;gap:4px;margin:16px 0 16px 16px;padding:22px 12px;border-radius:28px;background:var(--panel)}
+nav::before{content:"Reels Clip Studio";font-weight:700;font-size:15.5px;height:44px;padding:0 12px;white-space:nowrap}
+nav button{flex-direction:row;gap:12px;justify-content:flex-start;min-height:46px;padding:0 14px;font-size:15px}
+nav button:hover{translate:3px 0}nav button:hover svg{translate:0 0;scale:1.14}
+nav::after{inset:70px 12px auto;width:auto;height:46px}
+nav:has(button:nth-child(2)[aria-current])::after{transform:translateY(50px)}
+nav:has(button:nth-child(3)[aria-current])::after{transform:translateY(100px)}
+}
+@media(min-width:1240px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.col:nth-child(3){grid-column:auto;display:flex;align-items:stretch}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){:root:not([data-theme=dark]){--glass:#fff;--sheet:#fff;--blur:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;translate:none!important;scale:none!important}button:active:not(:disabled){transform:none}}
+
+/* Propio de Reels Clip Studio */
+[hidden]{display:none!important}
+nav button:disabled:not([aria-current]){opacity:.4}
+main,.sheet{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+main:focus{outline:0}
+.muted{color:var(--mute);font-size:13px}
+.gap{margin-top:12px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--badbg);color:var(--red);display:flex;gap:10px;align-items:flex-start}
+.msg span{flex:1;min-width:0;padding-top:4px}
+.msg button{min-height:32px;width:32px;padding:0;background:transparent;flex:none}
+.drop{min-height:252px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border:2px dashed transparent;transition:border-color .2s,background-color .2s,scale .5s var(--spring)}
+.drop.over{border-color:var(--ring);background:var(--tint);scale:1.015}
+.drop .badge{width:60px;height:60px}
+summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:rotate .5s var(--spring)}details[open] summary svg{rotate:90deg}
+.stage{position:relative;max-width:280px;margin:10px auto 0;border-radius:22px;overflow:hidden;background:#000}
+.stage.flat{max-width:none}
+canvas{width:100%;aspect-ratio:9/16;display:block;cursor:ew-resize;touch-action:pan-y}
+.safe{position:absolute;inset:0;pointer-events:none}
+.safe i{position:absolute;background:#ff505038;color:#fff;font-style:normal;font-size:11px;padding:6px;text-shadow:0 1px 2px #000}
+.time{font-variant-numeric:tabular-nums}
+.player{margin:12px 0}.player .round svg{display:block}
+input[type=range]{-webkit-appearance:none;appearance:none;min-height:32px;height:32px;padding:0;margin:0;border:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--border)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0002,0 2px 8px #0004;transition:scale .5s var(--spring)}
+input[type=range]:active::-webkit-slider-thumb{scale:1.2}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.opt span{min-width:0}
+.clip{padding:14px;border-radius:20px;background:var(--soft);margin-top:10px;transition:box-shadow .25s}
+.clip.sel{box-shadow:inset 0 0 0 2px var(--ring)}
+.clip .second{background:var(--card)}
+.clip .name{border-color:transparent;background:transparent;font-weight:700;margin:0;padding:0 8px;min-height:44px}
+.clip .round{background:transparent;box-shadow:none}
+.clip label{margin-top:6px}
+.meter.wait i{width:35%!important;animation:slide 1.2s ease-in-out infinite alternate}
+.meter i{background:var(--focus);width:0}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(186%)}}
+.out-path{overflow-wrap:anywhere}
+.narrow{max-width:560px;width:100%;margin:0 auto}
+.stack{display:flex;flex-direction:column;gap:14px}
+@media(min-width:700px) and (max-width:1239px){#s2 .col:nth-child(3){display:flex}#segs{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}#segs .clip{margin:0}#segs .empty{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.meter.wait i{width:100%!important;opacity:.5}}
+</style>
+</head>
+<body>
+<div class="phone">
+<header class="top">
+  <span></span><h1 id="title">Video</h1>
+  <div class="tools"><button class="round" id="theme" aria-label="Cambiar tema"></button></div>
+</header>
+<main id="main" tabindex="-1">
+  <div id="err" class="msg card" role="alert" style="margin-bottom:14px" hidden><span></span><button aria-label="Cerrar aviso"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+
+  <section id="diag" class="card narrow" hidden>
+    <div class="hd"><h2>Falta una herramienta</h2></div>
+    <div id="tools"></div>
+    <p class="muted gap" id="dhelp"></p>
+    <div class="actions gap"><button class="primary" id="install">Instalar</button><button class="second" id="recheck">Volver a revisar</button></div>
+    <p id="ilog" class="muted gap" style="white-space:pre-wrap"></p>
+  </section>
+
+  <section id="s1" class="cols" hidden>
+    <div class="col"><div class="card">
+      <div class="hd"><h2>Pega un link</h2></div>
+      <label for="url">YouTube, Twitch, Kick, X, Instagram…</label><input id="url" type="url" placeholder="https://…">
+      <details><summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Descargar solo un tramo</summary>
+        <div class="two"><label>Desde<input id="dls" placeholder="hh:mm:ss"></label><label>Hasta<input id="dle" placeholder="hh:mm:ss"></label></div>
+        <p class="muted gap">Útil para videos de varias horas. Vacío es el video completo.</p>
+      </details>
+      <button class="primary wide" id="go">Cargar link</button>
+    </div></div>
+    <div class="col"><div class="card drop" id="drop">
+      <span class="badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6m0 0 5 5m-5-5-5 5"/></svg></span>
+      <div><strong>Arrastra aquí un video</strong><small>MP4, MOV, MKV, WebM y otros</small></div>
+      <button class="second" id="pick">Elegir archivo</button>
+      <input type="file" id="file" accept="video/*,.mkv,.flv,.ts" hidden>
+    </div></div>
+    <div class="col"><div class="card">
+      <div class="hd"><h2>Descargador</h2></div>
+      <p class="muted" id="upmsg" aria-live="polite">Si un link deja de funcionar, actualízalo: los sitios cambian seguido.</p>
+      <button class="second wide" id="update">Actualizar</button>
+    </div><div class="card">
+      <div class="hd"><h2>Tus clips</h2></div>
+      <p class="muted">Se guardan en Videos, dentro de ReelsClipStudio.</p>
+      <button class="second wide" id="folder">Abrir carpeta</button>
+    </div></div>
+  </section>
+
+  <section id="busy" class="card narrow" hidden>
+    <div class="kpi"><div class="big" id="bpct"></div><p id="bmsg" aria-live="polite">Trabajando…</p><span class="meter" id="bbar"><i></i></span></div>
+    <button class="second wide" id="bcancel">Cancelar</button>
+  </section>
+
+  <section id="s2" class="cols" hidden>
+    <div class="col"><div class="card">
+      <div class="hd"><h2>Vista previa</h2><span class="chip time" id="clock">00:00</span></div>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="540" height="960" tabindex="0" aria-label="Vista previa 9:16. Arrastra para mover el recorte."></canvas>
+        <div class="safe" id="safe">
+          <i style="left:0;right:0;top:0;height:14%">Nombre y cámara</i>
+          <i style="left:0;right:0;bottom:0;height:20%">Descripción y audio</i>
+          <i style="right:0;top:52%;bottom:20%;width:15%"></i>
+        </div>
+      </div>
+      <div class="row player">
+        <button class="round" id="play" aria-label="Reproducir" title="Espacio"></button>
+        <input class="grow" type="range" id="seek" min="0" step="0.1" aria-label="Posición del video">
+      </div>
+      <div class="seg" role="group" aria-label="Encuadre"><button id="mcrop" aria-pressed="true">Recortar</button><button id="mblur" aria-pressed="false">Fondo borroso</button></div>
+    </div></div>
+    <div class="col"><div class="card">
+      <div class="hd"><h2>Proponer clips</h2></div>
+      <p class="muted out-path" id="vname"></p>
+      <div class="two"><label>Cantidad<input id="count" type="number" min="1" max="30" value="3"></label><label>Segundos cada uno<input id="dur" type="number" min="3" max="180" value="30"></label></div>
+      <div class="two"><label>Buscar desde<input id="ws" placeholder="00:00"></label><label>Hasta<input id="we" placeholder="final"></label></div>
+      <label>Cómo elegir los momentos<select id="strategy"><option value="audio">Donde hay más ruido</option><option value="uniform">Repartidos por igual</option></select></label>
+      <button class="primary wide" id="mkplan">Proponer clips</button>
+    </div><div class="card">
+      <div class="hd"><h2>Formato</h2></div>
+      <div class="seg" role="group" aria-label="Formato"><button id="a916" aria-pressed="true">Vertical 9:16</button><button id="a169" aria-pressed="false">Horizontal 16:9</button></div>
+      <div class="opt"><span id="safeon-t">Ver zonas seguras<small>Lo que Reels tapa con sus botones</small></span><button class="switch" role="switch" id="safeon" aria-checked="true" aria-labelledby="safeon-t"><i></i></button></div>
+      <div class="opt"><span id="norm-t">Igualar el volumen<small>Todos los clips suenan parecido</small></span><button class="switch" role="switch" id="norm" aria-checked="true" aria-labelledby="norm-t"><i></i></button></div>
+      <div class="opt"><span class="grow">Subtítulos .srt<small id="srtname">Opcional. Se ven en el clip final.</small></span><button class="second" id="srtpick">Elegir</button></div>
+      <input type="file" id="srt" accept=".srt" hidden>
+    </div></div>
+    <div class="col"><div class="card">
+      <div class="hd"><h2>Tus clips</h2><span class="chip" id="nclips">0</span></div>
+      <div id="segs"></div>
+      <div class="actions gap"><button class="second" id="add">Agregar en este punto</button><button class="primary" id="render" disabled>Crear clips</button></div>
+    </div></div>
+  </section>
+
+  <section id="s3" class="cols" hidden>
+    <div class="col"><div class="card">
+      <div class="hd"><h2>Progreso</h2><span class="chip" id="rchip"></span></div>
+      <div class="big time" id="rbig"></div><p class="muted" id="rmsg" aria-live="polite"></p>
+      <span class="meter" id="rbar"><i></i></span>
+      <p class="muted gap out-path" id="outdir"></p>
+      <button class="primary wide" id="open">Abrir carpeta</button>
+      <button class="second wide" id="rcancel">Cancelar</button>
+      <div class="actions gap" id="after"><button class="second" id="edit">Volver a editar</button><button class="second" id="again">Otro video</button></div>
+    </div></div>
+    <div class="col"><div class="card"><div class="hd"><h2>Clips</h2></div><div id="queue"></div></div></div>
+  </section>
+</main>
+<nav aria-label="Pasos">
+  <button id="n1" aria-current="step"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg>Video</button>
+  <button id="n2" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.6 15.4M14.5 14.5 20 20M8.6 8.6 12 12"/></svg>Clips</button>
+  <button id="n3" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Exportar</button>
+</nav>
+<div class="scrim" id="dlg" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle" tabindex="-1">
+  <div class="sheethead"><h2 id="dtitle">No caben sin repetirse</h2><button class="round" id="dno" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p id="dtext"></p>
+  <button id="dclamp" class="primary wide">Hacerlos más cortos</button>
+  <button id="dover" class="second wide">Permitir que se repitan partes</button>
+</div></div>
+</div>
+<video id="vid" preload="auto" playsinline style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none"></video>
+
+<script>
+const TOKEN="__TOKEN__";
+const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+const ICON={moon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>',sun:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>',play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>',pause:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>',x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
+const $=id=>document.getElementById(id);
+const vid=$("vid"),cv=$("cv"),cx=cv.getContext("2d");
+let job=null,info=null,segs=[],sel=-1,mode="crop",aspect="9:16",pan=.5,srtText=null,step=1,stopAt=null,sending=false;
+
+async function api(path,body,raw){
+  let r;
+  try{
+    r=await fetch("/api/"+path,body===undefined?{}:{method:"POST",headers:{"X-Token":TOKEN},body:raw?body:JSON.stringify(body)});
+  }catch(e){throw new Error("No hay conexión con el programa. Cierra la app y vuelve a abrirla.");}
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.error||"Error");
+  return d;
+}
+const showErr=m=>{$("err").firstElementChild.textContent=m||"";$("err").hidden=!m;if(m)$("main").scrollTo(0,0);};
+$("err").lastElementChild.onclick=()=>showErr("");
+const setBar=(el,v)=>{el.classList.toggle("wait",v===null);el.firstElementChild.style.width=(v||0)*100+"%";};
+const on=el=>el.getAttribute("aria-checked")==="true",setOn=(el,v)=>el.setAttribute("aria-checked",!!v);
+function setTheme(t){document.documentElement.dataset.theme=t;$("theme").innerHTML=t==="dark"?ICON.sun:ICON.moon;}
+setTheme(store.get("theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("theme").onclick=()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";setTheme(t);store.set("theme",t);};
+const guard=fn=>async(...a)=>{try{showErr("");await fn(...a);}catch(e){showErr(e.message);}};
+
+const fmt=s=>{s=Math.max(0,s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  const t=String(m).padStart(2,"0")+":"+(x%1>.05?x.toFixed(1).padStart(4,"0"):String(Math.floor(x)).padStart(2,"0"));
+  return h?h+":"+t:t;};
+function parseT(v){
+  v=String(v).trim().replace(",",".");if(!v)return null;
+  const p=v.split(":");
+  if(p.length>3||p.some(x=>!/^\d+(\.\d+)?$/.test(x)))throw new Error("Tiempo no válido: "+v+" (usa mm:ss)");
+  return p.reduce((a,x)=>a*60+Number(x),0);
+}
+
+let shown="";
+function view(name){
+  for(const s of ["diag","s1","busy","s2","s3"])$(s).hidden=s!==name;
+  if(name!==shown)$("main").scrollTo(0,0);
+  shown=name;
+  if(name!=="s2")vid.pause();
+  step=name==="s2"?2:name==="s3"?3:name==="s1"?1:step;
+  $("title").textContent=["","Video","Clips","Exportar"][step];
+  [1,2,3].forEach(n=>{const b=$("n"+n);b.toggleAttribute("aria-current",n===step);if(n===step)b.setAttribute("aria-current","step");});
+  navState();
+}
+let exported=false,rendering=false;
+function navState(){
+  const lock=rendering||shown==="busy"||shown==="diag";
+  $("n1").disabled=lock;$("n2").disabled=lock||!info;$("n3").disabled=lock||!exported;
+}
+$("n1").onclick=()=>view("s1");$("n2").onclick=()=>view("s2");$("n3").onclick=()=>view("s3");
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function waitJob(){
+  view("busy");
+  for(;;){
+    const j=await api("job/"+job);
+    $("bmsg").textContent=j.message||"Trabajando…";
+    const known=j.progress>0;setBar($("bbar"),known?j.progress:null);
+    $("bpct").textContent=known?Math.round(j.progress*100)+"%":"";
+    if(!j.busy)return j;
+    await sleep(500);
+  }
+}
+
+// "prev" es el video que estaba abierto: solo se descarta si el nuevo carga bien
+async function loaded(prev){
+  let j;
+  try{j=await waitJob();}catch(e){job=prev;view("s1");throw e;}
+  if(j.state!=="QUEUED"){job=prev;view("s1");if(j.state==="FAILED")showErr(j.error);return;}
+  if(prev)api(prev+"/close",{}).catch(()=>{});
+  info=j.info;segs=[];sel=-1;pan=.5;exported=false;srtText=null;$("srt").value="";$("srtname").textContent=SRT_HINT;
+  $("vname").textContent=j.title+" · "+fmt(info.duration)+(info.width&&info.height?" · "+Math.min(info.width,info.height)+"p":"");
+  vid.src="/media/"+job;$("seek").max=info.duration;
+  const n=Math.max(1,Math.min(3,Math.floor(info.duration/3)));
+  $("count").value=n;
+  $("dur").value=Math.max(3,Math.min(+$("dur").value||30,Math.floor(info.duration/n)));
+  $("ws").value=$("we").value="";
+  drawSegs();view("s2");
+}
+
+const SRT_HINT=$("srtname").textContent;
+async function closeJob(){
+  info=null;exported=false;segs=[];
+  vid.removeAttribute("src");vid.load();
+  if(job){const id=job;job=null;await api(id+"/close",{});}
+  view("s1");
+}
+
+$("go").onclick=guard(async()=>{
+  if(sending)return;sending=true;
+  try{
+    const d=await api("url",{url:$("url").value.trim(),start:parseT($("dls").value),end:parseT($("dle").value)});
+    const prev=job;job=d.id;await loaded(prev);
+  }finally{sending=false;}
+});
+$("url").onkeydown=e=>{if(e.key==="Enter")$("go").click();};
+
+const upload=guard(async f=>{
+  if(!f||sending)return;
+  if(!f.size)throw new Error("El archivo está vacío.");
+  sending=true;view("busy");$("bmsg").textContent="Cargando archivo…";$("bpct").textContent="";setBar($("bbar"),null);$("bcancel").disabled=true;
+  try{const d=await api("upload?name="+encodeURIComponent(f.name),f,true);$("bcancel").disabled=false;const prev=job;job=d.id;await loaded(prev);}
+  catch(e){view("s1");throw e;}
+  finally{sending=false;$("bcancel").disabled=false;$("file").value="";}
+});
+$("pick").onclick=()=>$("file").click();
+$("file").onchange=e=>upload(e.target.files[0]);
+const drop=$("drop");
+window.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("over");});
+window.addEventListener("dragleave",e=>{if(!e.relatedTarget)drop.classList.remove("over");});
+window.addEventListener("drop",e=>{e.preventDefault();drop.classList.remove("over");if(shown==="s1")upload(e.dataTransfer.files[0]);});
+$("bcancel").onclick=guard(async()=>{if(job)await api(job+"/cancel",{});});
+
+async function propose(overlap){
+  const body={clip_count:+$("count").value,clip_duration_sec:+$("dur").value,window_start_sec:parseT($("ws").value),
+    window_end_sec:parseT($("we").value),strategy:$("strategy").value,overlap};
+  api("presets",{dur:$("dur").value,strategy:$("strategy").value,mode,aspect,normalize:on($("norm"))}).catch(()=>{});
+  let r=await api(job+"/plan",body);
+  if(r.conflict){
+    $("dtext").textContent=`Pides ${fmt(r.needed)} de clips y el tramo elegido dura ${fmt(r.available)}.`;
+    $("dover").hidden=!r.can_overlap;openDlg();return;
+  }
+  if(r.pending){
+    const j=await waitJob();view("s2");
+    if(j.state==="CANCELLED")return;
+    if(j.state==="FAILED")throw new Error(j.error);
+    r=j.plan;
+  }
+  segs=r.segments;sel=0;drawSegs();select(0);
+}
+$("mkplan").onclick=guard(()=>propose(null));
+$("dover").onclick=guard(async()=>{closeDlg();await propose("allow_overlap");});
+$("dclamp").onclick=guard(async()=>{closeDlg();await propose("clamp_duration");});
+let back=null;
+function openDlg(){back=document.activeElement;$("dlg").classList.remove("out");$("dlg").hidden=false;$("dlg").firstElementChild.focus();}
+function closeDlg(){if($("dlg").hidden)return;$("dlg").classList.add("out");setTimeout(()=>{$("dlg").hidden=true;$("dlg").classList.remove("out");},230);if(back)back.focus();}
+$("dno").onclick=closeDlg;
+$("dlg").onclick=e=>{if(e.target===$("dlg"))closeDlg();};
+$("dlg").onkeydown=e=>{
+  if(e.key==="Escape"){e.stopPropagation();closeDlg();}
+  if(e.key!=="Tab")return;
+  const f=[...$("dlg").querySelectorAll("button:not([hidden])")],i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f.at(-1).focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}
+};
+{ // en ventana angosta la hoja se arrastra hacia abajo para cerrar
+  const head=$("dlg").querySelector(".sheethead"),sheet=head.parentElement;let g=null;
+  head.onpointerdown=e=>{if(innerWidth>=700||e.target.closest("button"))return;g={y:e.clientY,t:e.timeStamp,v:0,d:0};head.setPointerCapture(e.pointerId);sheet.style.transition="none";};
+  head.onpointermove=e=>{if(!g)return;const d=Math.max(0,e.clientY-g.y);g.v=(d-g.d)/Math.max(1,e.timeStamp-g.t);g.d=d;g.t=e.timeStamp;sheet.style.transform=`translateY(${d}px)`;};
+  head.onpointerup=head.onpointercancel=()=>{if(!g)return;const c=g.v>.5||g.d>120;g=null;sheet.style.transition="transform .5s var(--settle)";sheet.style.transform="";if(c)closeDlg();};
+}
+
+function select(i){
+  sel=i;pan=segs[i].pan_x;vid.currentTime=segs[i].start;
+  document.querySelectorAll(".clip").forEach((e,n)=>e.classList.toggle("sel",n===i));
+}
+function field(label,value,onchange){
+  const w=document.createElement("label"),i=document.createElement("input");
+  w.textContent=label;i.value=value;i.className="time";i.onchange=()=>onchange(i);w.append(i);return w;
+}
+function button(text,fn,cls="second"){const b=document.createElement("button");b.textContent=text;b.className=cls;b.onclick=fn;return b;}
+const el=(cls,...kids)=>{const d=document.createElement("div");d.className=cls;d.append(...kids);return d;};
+function drawSegs(){
+  const box=$("segs");box.innerHTML="";
+  $("render").disabled=!segs.length;$("nclips").textContent=segs.length;
+  if(!segs.length){box.innerHTML='<p class="empty">Toca «Proponer clips» para empezar.</p>';return;}
+  segs.forEach((s,i)=>{
+    const time=key=>inp=>{try{const t=parseT(inp.value);if(t===null)throw new Error("Escribe un tiempo, por ejemplo 01:30");s[key]=t;showErr("");
+      if(s.end<=s.start)showErr(s.label+": el final debe ser mayor que el inicio.");else select(i);}
+      catch(e){showErr(e.message);inp.value=fmt(s[key]);}};
+    const name=document.createElement("input");name.className="name grow";name.value=s.label;name.setAttribute("aria-label","Nombre del clip "+(i+1));name.onchange=()=>s.label=name.value;
+    const p=document.createElement("label"),r=document.createElement("input");p.textContent="Encuadre";
+    r.type="range";r.min=0;r.max=1;r.step=.01;r.value=s.pan_x;r.oninput=()=>{s.pan_x=+r.value;if(sel!==i)select(i);pan=s.pan_x;};p.append(r);
+    const row=el("clip"+(i===sel?" sel":""));
+    const x=button("",()=>{
+      if(row.querySelector(".confirm"))return;
+      const no=button("Cancelar",()=>c.remove()),c=el("confirm",`¿Quitar ${s.label}?`,el("actions gap",no,button("Quitar",()=>{segs.splice(i,1);sel=-1;drawSegs();},"danger")));
+      row.append(c);no.focus();
+    },"round");
+    x.innerHTML=ICON.x;x.setAttribute("aria-label","Quitar "+s.label);
+    row.append(el("row",name,button("Ver",()=>{select(i);stopAt=s.end;vid.play();}),x),
+      el("two",field("Inicio",fmt(s.start),time("start")),field("Final",fmt(s.end),time("end"))),p);
+    box.append(row);
+  });
+}
+$("add").onclick=()=>{
+  if(!info||segs.length>=30)return;
+  const d=Math.min(+$("dur").value||30,info.duration),a=Math.min(vid.currentTime,info.duration-d);
+  segs.push({start:+a.toFixed(2),end:+(a+d).toFixed(2),pan_x:pan,label:"Clip "+(segs.length+1)});
+  sel=segs.length-1;drawSegs();
+};
+
+function setMode(m){mode=m;$("mcrop").setAttribute("aria-pressed",m==="crop");$("mblur").setAttribute("aria-pressed",m==="blur_bg");}
+function setAspect(a){
+  aspect=a==="16:9"?"16:9":"9:16";
+  const v=aspect==="9:16";
+  cv.width=v?540:960;cv.height=v?960:540;
+  cv.style.aspectRatio=v?"9/16":"16/9";
+  cv.setAttribute("aria-label",`Vista previa ${aspect}. Arrastra para mover el recorte.`);
+  $("stage").classList.toggle("flat",!v);
+  $("a916").setAttribute("aria-pressed",v);$("a169").setAttribute("aria-pressed",!v);
+  showSafe();
+}
+$("mcrop").onclick=()=>setMode("crop");$("mblur").onclick=()=>setMode("blur_bg");
+$("a916").onclick=()=>setAspect("9:16");$("a169").onclick=()=>setAspect("16:9");
+function showSafe(){$("safe").hidden=aspect!=="9:16"||!on($("safeon"));}
+$("safeon").onclick=()=>{setOn($("safeon"),!on($("safeon")));showSafe();};
+$("norm").onclick=()=>setOn($("norm"),!on($("norm")));
+$("srtpick").onclick=()=>$("srt").click();
+$("srt").onchange=guard(async e=>{
+  const f=e.target.files[0];srtText=null;$("srtname").textContent=f?f.name:SRT_HINT;if(!f)return;
+  const buf=await f.arrayBuffer();
+  try{srtText=new TextDecoder("utf-8",{fatal:true}).decode(buf);}
+  catch(_){srtText=new TextDecoder("windows-1252").decode(buf);}
+  if(!srtText.includes("-->")){srtText=null;e.target.value="";$("srtname").textContent=SRT_HINT;throw new Error("Ese .srt no tiene subtítulos válidos.");}
+});
+
+function draw(){
+  requestAnimationFrame(draw);
+  if($("s2").hidden||!vid.videoWidth)return;
+  const W=cv.width,H=cv.height,vw=vid.videoWidth,vh=vid.videoHeight;
+  const cover=Math.max(W/vw,H/vh);
+  cx.fillStyle="#000";cx.fillRect(0,0,W,H);
+  if(mode==="crop"){
+    cx.drawImage(vid,(W-vw*cover)*pan,(H-vh*cover)/2,vw*cover,vh*cover);
+  }else{
+    cx.filter="blur(18px)";cx.drawImage(vid,(W-vw*cover)/2,(H-vh*cover)/2,vw*cover,vh*cover);cx.filter="none";
+    const fit=Math.min(W/vw,H/vh);cx.drawImage(vid,(W-vw*fit)/2,(H-vh*fit)/2,vw*fit,vh*fit);
+  }
+  $("clock").textContent=fmt(Math.floor(vid.currentTime))+" / "+fmt(Math.floor(info.duration));
+  if(document.activeElement!==$("seek"))$("seek").value=vid.currentTime;
+  if(stopAt!==null&&vid.currentTime>=stopAt){vid.pause();stopAt=null;}
+}
+draw();
+const toggle=()=>{stopAt=null;vid.paused?vid.play():vid.pause();};
+$("play").onclick=toggle;
+const playIcon=()=>{$("play").innerHTML=vid.paused?ICON.play:ICON.pause;$("play").setAttribute("aria-label",vid.paused?"Reproducir":"Pausar");};
+vid.onplay=vid.onpause=playIcon;playIcon();
+$("seek").oninput=e=>{stopAt=null;vid.currentTime=+e.target.value;};
+let drag=null;
+cv.onpointerdown=e=>{drag={x:e.clientX,pan};cv.setPointerCapture(e.pointerId);};
+cv.onpointerup=()=>{if(drag&&sel>=0)drawSegs();drag=null;};
+cv.onpointermove=e=>{
+  if(!drag||mode!=="crop"||!vid.videoWidth)return;
+  const cover=Math.max(cv.width/vid.videoWidth,cv.height/vid.videoHeight);
+  const extra=(vid.videoWidth*cover-cv.width)*cv.clientWidth/cv.width;
+  if(extra>0){pan=Math.min(1,Math.max(0,drag.pan-(e.clientX-drag.x)/extra));if(sel>=0)segs[sel].pan_x=pan;}
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&$("dlg").hidden&&job){
+    if(!$("busy").hidden)$("bcancel").click();else if(!$("s3").hidden&&!$("rcancel").disabled)$("rcancel").click();
+    return;
+  }
+  if($("s2").hidden||!$("dlg").hidden||["INPUT","SELECT","BUTTON","SUMMARY"].includes(e.target.tagName))return;
+  if(e.code==="Space"){e.preventDefault();toggle();}
+  if(e.code==="ArrowLeft"||e.code==="ArrowRight"){e.preventDefault();stopAt=null;vid.currentTime+=(e.code==="ArrowLeft"?-1:1)*(e.shiftKey?5:1);}
+});
+
+const NAMES={QUEUED:"En cola",RENDERING:"Creando…",DONE:"Listo ✓",CANCELLED:"Cancelado",FAILED:"Falló !"},TONE={DONE:"ok",FAILED:"bad",RENDERING:"warn"};
+$("render").onclick=guard(async()=>{
+  if(sending)return;sending=true;rendering=true;$("render").disabled=true;
+  try{
+    vid.pause();
+    await api(job+"/render",{segments:segs,mode,aspect,normalize:on($("norm")),srt:srtText});
+    exported=true;view("s3");
+    for(;;){
+      const j=await api("job/"+job);
+      const done=j.clips.filter(c=>c.status==="DONE").length;
+      $("rbig").textContent=`${done} de ${j.clips.length||segs.length}`;
+      $("rmsg").textContent=j.message;setBar($("rbar"),j.progress);$("outdir").textContent=j.out_dir?"En "+j.out_dir:"";
+      const st=j.busy?"RENDERING":j.state;$("rchip").textContent=NAMES[st]||"";$("rchip").className="chip "+(TONE[st]||"");
+      const q=$("queue");q.innerHTML="";
+      for(const c of j.clips){
+        const s=j.state==="FAILED"&&c.status!=="DONE"?"FAILED":c.status,t=document.createElement("strong"),m=document.createElement("small"),chip=document.createElement("span");
+        t.textContent=c.label;m.textContent=`${fmt(c.start)} a ${fmt(c.end)}`;m.className="time";
+        chip.className="chip time "+(TONE[s]||"");chip.textContent=s==="RENDERING"?Math.round(c.progress*100)+"%":NAMES[s];
+        q.append(el("row line",el("grow",t,m),chip));
+      }
+      $("open").hidden=j.busy;$("after").hidden=j.busy;$("rcancel").hidden=!j.busy;
+      $("rcancel").disabled=!j.busy;
+      if(!j.busy){if(j.error)showErr(j.error);break;}
+      await sleep(500);
+    }
+  }finally{sending=false;rendering=false;navState();$("render").disabled=!segs.length;}
+});
+$("rcancel").onclick=guard(async()=>{await api(job+"/cancel",{});});
+$("open").onclick=guard(async()=>{await api("open",{id:job});});
+$("edit").onclick=()=>view("s2");
+$("again").onclick=guard(closeJob);
+$("folder").onclick=guard(async()=>{await api("open",{});});
+$("update").onclick=guard(async()=>{
+  const b=$("update"),m=$("upmsg"),was=m.textContent;b.disabled=true;m.textContent="Actualizando…";
+  try{await api("update",{});m.textContent="✓ El descargador está al día.";}catch(e){m.textContent=was;throw e;}finally{b.disabled=false;}
+});
+
+async function check(){
+  const d=await api("diag");
+  const ok=Object.values(d.tools).every(Boolean);
+  $("tools").innerHTML=Object.entries(d.tools).map(([k,v])=>`<div class="row line"><strong class="grow">${k}</strong><span class="chip ${v?"ok":"bad"}">${v?"Listo ✓":"Falta !"}</span></div>`).join("");
+  $("install").hidden=d.frozen;
+  $("dhelp").textContent=d.frozen?"Vuelve a ejecutar el instalador de Reels Clip Studio para repararla.":"Toca Instalar y espera unos minutos.";
+  $("ilog").textContent=d.install.running?"Instalando…":d.install.log;
+  if(d.presets.dur){$("dur").value=d.presets.dur;$("strategy").value=d.presets.strategy;setMode(d.presets.mode);if(d.presets.aspect)setAspect(d.presets.aspect);setOn($("norm"),d.presets.normalize);}
+  // Sin yt-dlp aun se pueden usar archivos locales
+  if(d.tools.ffmpeg&&d.tools.ffprobe){view("s1");if(!ok)showErr("Falta yt-dlp: los links no funcionarán, pero sí los archivos.");}
+  else view("diag");
+  if(d.install.running)setTimeout(guard(check),2000);
+}
+$("install").onclick=guard(async()=>{await api("install",{});await check();});
+$("recheck").onclick=guard(check);
+drawSegs();guard(check)();
+</script>
+</body>
+</html>
